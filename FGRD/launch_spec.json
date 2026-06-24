@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "generated_by": "HACD Incubator AI Issuance Assistant",
+    "generated_at": "2026-06-24T15:25:00Z",
+    "status": "DRAFT",
+    "review_status": "PENDING_ISSUER_CONFIRMATION",
+    "note": "This is a draft launch specification. All fields marked 'NEEDS_CONFIRMATION' require issuer input. Final parameters must be verified by HACD Labs before Launchpad publication."
+  },
+
+  "project": {
+    "name": "ForgeGuard",
+    "ticker": "FGRD",
+    "ticker_confirmed": false,
+    "category": ["AI", "utility", "security"],
+    "description": "AI-powered threat detection badges formed on HACD that verify security audit completion for smart contracts and dApps.",
+    "website": "https://forgeguard.io",
+    "x_handle": null,
+    "community_links": [],
+    "launchpad_url": null,
+    "launchpad_url_note": "To be assigned by HACD Labs upon approval",
+    "founder": "Arjun Mehta",
+    "team_size": 3,
+    "contact": {
+      "telegram": "@arjun_forgeguard",
+      "email": "arjun@forgeguard.io"
+    }
+  },
+
+  "asset": {
+    "type": "SFT",
+    "type_confirmed": false,
+    "type_note": "SFT recommended for badge tiers; builder may confirm NFT if all badges are identical",
+    "total_supply": 500,
+    "total_supply_confirmed": false,
+    "supply_model": "fixed",
+    "supply_model_note": "Draft assumption — builder should confirm fixed vs. uncapped/on-demand"
+  },
+
+  "stack": {
+    "hacd_lots": 500,
+    "hacd_lots_confirmed": false,
+    "units_per_hacd": 1,
+    "units_per_hacd_confirmed": false,
+    "lots_equal": true,
+    "lots_equal_confirmed": false,
+    "lots_equal_note": "All lots identical unless badge tiers are introduced",
+
+    "cost": {
+      "stack_cost_per_hacd_hac": 8,
+      "stack_cost_confirmed": false,
+      "total_formation_cost_hac": 4000,
+      "network_fee": null,
+      "network_fee_note": "Must be checked live at explorer.hacash.org before launch"
+    },
+
+    "cost_recipient": {
+      "model": "NEEDS_CONFIRMATION",
+      "options": ["treasury", "burn", "lock", "split"],
+      "note": "Builder must specify where the HAC stack cost goes"
+    },
+
+    "removal_behavior": {
+      "action": "burn",
+      "action_confirmed": false,
+      "note": "Recommended: burn on removal to preserve 1:1 credential provenance"
+    }
+  },
+
+  "formation": {
+    "prerequisite": "Completion of ForgeGuard AI audit pipeline",
+    "prerequisite_confirmed": false,
+    "method": "stack",
+    "participant_flow": [
+      "Complete ForgeGuard AI audit pipeline",
+      "Receive audit completion confirmation",
+      "Acquire 1 HACD unit",
+      "Prepare HAC for stack cost + network fee",
+      "Navigate to ForgeGuard Launchpad page",
+      "Enter HACD name",
+      "Confirm Stack transaction",
+      "Verify formed badge on Launchpad / explorer",
+      "Display badge as verifiable proof of completed audit"
+    ],
+    "formation_cost_reference": "1 HACD + 8 HAC + network fee",
+    "formation_cost_reference_note": "This is a visible formation input, not a price floor or resale commitment"
+  },
+
+  "launch": {
+    "target_date": "NEEDS_CONFIRMATION",
+    "method": "NEEDS_CONFIRMATION",
+    "method_note": "Builder should confirm: open formation or restricted to ForgeGuard-audited projects",
+    "phases": [
+      {
+        "phase": 1,
+        "name": "Retroactive Formation",
+        "description": "Form badges for 12 existing off-chain audited projects",
+        "confirmed": false
+      },
+      {
+        "phase": 2,
+        "name": "Public Formation",
+        "description": "Open badge formation to all ForgeGuard-audited projects",
+        "confirmed": false
+      }
+    ],
+    "min_hacd_per_participant": 1,
+    "min_hacd_confirmed": false,
+    "max_hacd_per_participant": "NEEDS_CONFIRMATION",
+    "designated_address": false,
+    "designated_address_confirmed": false
+  },
+
+  "utility": {
+    "at_launch": [
+      "Verifiable on-chain proof of completed ForgeGuard AI security audit",
+      "Badge traceable to specific HACD unit and formation event"
+    ],
+    "at_launch_confirmed": false,
+    "future": "NEEDS_CONFIRMATION",
+    "already_built": [
+      "AI audit pipeline (working beta)",
+      "12 projects audited off-chain",
+      "Landing page at forgeguard.io"
+    ],
+    "future_dependencies": [
+      "HACD Stack on-chain integration",
+      "Continued AI audit pipeline development",
+      "HACD Labs Launchpad availability"
+    ],
+    "do_not_promise": "NEEDS_CONFIRMATION"
+  },
+
+  "risk": {
+    "disclosures": [
+      "AI audits are a tool, not a certification — no automated audit eliminates all vulnerabilities",
+      "Badge formation does not constitute insurance against smart contract exploits",
+      "Platform is in beta; features and audit scope may change",
+      "HACD and HAC values fluctuate; formation cost does not determine badge value"
+    ],
+    "dependencies": [
+      "Successful HACD Stack integration",
+      "Continued AI pipeline development",
+      "HACD Labs Launchpad approval"
+    ],
+    "legal_sensitivities": "NEEDS_CONFIRMATION",
+    "avoid_saying": [
+      "Do not say badges certify a project is safe or free of all vulnerabilities",
+      "Do not say badges have an assured resale value or price floor",
+      "Do not position as a replacement for professional manual security audits"
+    ]
+  },
+
+  "confirmation": {
+    "issuer_confirmed": false,
+    "hacd_labs_reviewed": false,
+    "fields_needing_confirmation": [
+      "ticker",
+      "asset_type",
+      "total_supply",
+      "supply_model",
+      "hacd_lots",
+      "units_per_hacd",
+      "lots_equal",
+      "stack_cost_per_hacd",
+      "cost_recipient",
+      "removal_behavior",
+      "formation_prerequisite",
+      "launch_target_date",
+      "launch_method",
+      "launch_phases",
+      "min_hacd_per_participant",
+      "max_hacd_per_participant",
+      "utility_at_launch",
+      "future_utility",
+      "do_not_promise",
+      "legal_sensitivities",
+      "x_handle",
+      "community_links"
+    ]
+  }
+}
