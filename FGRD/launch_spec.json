@@ -1,19 +1,21 @@
 {
   "meta": {
-    "schema_version": "1.0.0",
+    "schema_version": "1.1.0",
     "generated_by": "HACD Incubator AI Issuance Assistant",
     "generated_at": "2026-06-24T15:25:00Z",
+    "updated_at": "2026-06-28T00:00:00Z",
     "status": "DRAFT",
     "review_status": "PENDING_ISSUER_CONFIRMATION",
-    "note": "This is a draft launch specification. All fields marked 'NEEDS_CONFIRMATION' require issuer input. Final parameters must be verified by HACD Labs before Launchpad publication."
+    "model": "VERIFIED_CREDENTIAL_ISSUANCE",
+    "note": "Updated per reviewer feedback: ForgeGuard operates as a verified credential issuance model, not a public token launch. Badges are issued only after a real audit, with audited project, contract address, report hash, and ForgeGuard verification in the HACD Stack payload."
   },
 
   "project": {
     "name": "ForgeGuard",
     "ticker": "FGRD",
     "ticker_confirmed": false,
-    "category": ["AI", "utility", "security"],
-    "description": "AI-powered threat detection badges formed on HACD that verify security audit completion for smart contracts and dApps.",
+    "category": ["AI", "utility", "security", "credential"],
+    "description": "AI-powered verified audit badges issued through HACD Stack after ForgeGuard completes a real security audit. Each badge contains the audited project name, contract address, report hash, and ForgeGuard verification signature.",
     "website": "https://forgeguard.io",
     "x_handle": null,
     "community_links": [],
@@ -28,28 +30,33 @@
   },
 
   "asset": {
-    "type": "SFT",
-    "type_confirmed": false,
-    "type_note": "SFT recommended for badge tiers; builder may confirm NFT if all badges are identical",
-    "total_supply": 500,
-    "total_supply_confirmed": false,
-    "supply_model": "fixed",
-    "supply_model_note": "Draft assumption — builder should confirm fixed vs. uncapped/on-demand"
+    "type": "NFT",
+    "type_confirmed": true,
+    "type_note": "NFT — each badge is unique because each audit has a unique payload (project, contract address, report hash, date)",
+    "total_supply": null,
+    "total_supply_note": "Demand-driven — one badge per completed audit, no fixed cap",
+    "total_supply_confirmed": true,
+    "supply_model": "demand_driven",
+    "supply_model_confirmed": true,
+    "supply_model_note": "Confirmed by reviewer feedback: badges are credentials issued per audit, not a fixed-supply token launch"
   },
 
   "stack": {
-    "hacd_lots": 500,
-    "hacd_lots_confirmed": false,
+    "hacd_lots": null,
+    "hacd_lots_note": "No fixed lot count — one HACD per badge, issued on demand after each audit",
+    "hacd_lots_confirmed": true,
     "units_per_hacd": 1,
-    "units_per_hacd_confirmed": false,
+    "units_per_hacd_confirmed": true,
     "lots_equal": true,
-    "lots_equal_confirmed": false,
-    "lots_equal_note": "All lots identical unless badge tiers are introduced",
+    "lots_equal_confirmed": true,
+    "lots_equal_note": "All badges follow the same issuance rules — differentiation comes from the payload, not badge tiers",
 
     "cost": {
       "stack_cost_per_hacd_hac": 8,
       "stack_cost_confirmed": false,
-      "total_formation_cost_hac": 4000,
+      "cost_bearer": "audited_project",
+      "cost_bearer_note": "The audited project bears the stack cost as part of receiving a verified credential",
+      "cost_bearer_confirmed": false,
       "network_fee": null,
       "network_fee_note": "Must be checked live at explorer.hacash.org before launch"
     },
@@ -64,49 +71,101 @@
       "action": "burn",
       "action_confirmed": false,
       "note": "Recommended: burn on removal to preserve 1:1 credential provenance"
+    },
+
+    "payload_schema": {
+      "version": "1.0.0",
+      "fields": {
+        "audited_project": {
+          "type": "string",
+          "required": true,
+          "description": "Name of the project that was audited"
+        },
+        "contract_address": {
+          "type": "string",
+          "required": true,
+          "description": "On-chain address of the audited smart contract"
+        },
+        "chain": {
+          "type": "string",
+          "required": true,
+          "description": "Blockchain where the audited contract is deployed"
+        },
+        "report_hash": {
+          "type": "string",
+          "required": true,
+          "description": "SHA-256 hash of the full audit report (format: sha256:...)"
+        },
+        "audit_date": {
+          "type": "string",
+          "format": "iso8601",
+          "required": true,
+          "description": "ISO 8601 timestamp of audit completion"
+        },
+        "audit_scope": {
+          "type": "string",
+          "required": true,
+          "description": "Description of what was audited"
+        },
+        "forgeguard_verification": {
+          "type": "string",
+          "required": true,
+          "description": "ForgeGuard cryptographic signature verifying the audit (format: fg_sig_v1:...)"
+        },
+        "hacd_name": {
+          "type": "string",
+          "required": true,
+          "description": "The HACD unit the badge is formed on"
+        }
+      }
     }
   },
 
   "formation": {
-    "prerequisite": "Completion of ForgeGuard AI audit pipeline",
-    "prerequisite_confirmed": false,
+    "model": "issuer_gated_credential_issuance",
+    "model_note": "Only ForgeGuard can initiate badge formation after completing and verifying a real audit. Random HACD holders cannot self-form badges.",
+    "model_confirmed": true,
+    "prerequisite": "Completion of ForgeGuard AI audit pipeline + ForgeGuard verification signature",
+    "prerequisite_confirmed": true,
     "method": "stack",
+    "issuer_controlled": true,
     "participant_flow": [
-      "Complete ForgeGuard AI audit pipeline",
-      "Receive audit completion confirmation",
-      "Acquire 1 HACD unit",
-      "Prepare HAC for stack cost + network fee",
-      "Navigate to ForgeGuard Launchpad page",
-      "Enter HACD name",
-      "Confirm Stack transaction",
-      "Verify formed badge on Launchpad / explorer",
-      "Display badge as verifiable proof of completed audit"
+      "Project submits smart contract to ForgeGuard AI audit pipeline",
+      "ForgeGuard completes the security audit",
+      "ForgeGuard generates audit report and computes report hash (SHA-256)",
+      "ForgeGuard signs the audit result (forgeguard_verification)",
+      "Audited project provides their HACD name to ForgeGuard",
+      "Audited project prepares HACD + HAC for stack cost + network fee",
+      "ForgeGuard constructs the badge payload (project, contract, hash, signature)",
+      "ForgeGuard initiates the Stack transaction — badge formation begins",
+      "Badge is formed on the designated HACD with full audit payload",
+      "Anyone can verify the badge by checking the HACD and payload on-chain"
     ],
-    "formation_cost_reference": "1 HACD + 8 HAC + network fee",
+    "formation_cost_reference": "1 HACD + 8 HAC + network fee (borne by audited project)",
     "formation_cost_reference_note": "This is a visible formation input, not a price floor or resale commitment"
   },
 
   "launch": {
     "target_date": "NEEDS_CONFIRMATION",
-    "method": "NEEDS_CONFIRMATION",
-    "method_note": "Builder should confirm: open formation or restricted to ForgeGuard-audited projects",
+    "method": "issuer_gated_credential_issuance",
+    "method_note": "Confirmed: badges are issued only after ForgeGuard completes a real audit. Not open to random HACD holders.",
     "phases": [
       {
         "phase": 1,
-        "name": "Retroactive Formation",
-        "description": "Form badges for 12 existing off-chain audited projects",
+        "name": "Retroactive Issuance",
+        "description": "Issue badges for 12 existing off-chain audited projects (projects must provide HACD names)",
         "confirmed": false
       },
       {
         "phase": 2,
-        "name": "Public Formation",
-        "description": "Open badge formation to all ForgeGuard-audited projects",
+        "name": "Ongoing Credential Issuance",
+        "description": "Badges issued on an ongoing basis as ForgeGuard completes new audits",
         "confirmed": false
       }
     ],
     "min_hacd_per_participant": 1,
-    "min_hacd_confirmed": false,
-    "max_hacd_per_participant": "NEEDS_CONFIRMATION",
+    "min_hacd_confirmed": true,
+    "max_hacd_per_participant": "No limit — one badge per audit, a project may have multiple audits",
     "designated_address": false,
     "designated_address_confirmed": false
   },
@@ -114,6 +173,9 @@
   "utility": {
     "at_launch": [
       "Verifiable on-chain proof of completed ForgeGuard AI security audit",
+      "Badge contains audited contract address for independent verification",
+      "Report hash (SHA-256) allows anyone to verify audit report integrity",
+      "ForgeGuard verification signature proves badge authenticity",
       "Badge traceable to specific HACD unit and formation event"
     ],
     "at_launch_confirmed": false,
@@ -125,7 +187,8 @@
     ],
     "future_dependencies": [
       "HACD Stack on-chain integration",
-      "Continued AI audit pipeline development",
+      "Badge payload schema implementation",
+      "ForgeGuard verification signature infrastructure",
       "HACD Labs Launchpad availability"
     ],
     "do_not_promise": "NEEDS_CONFIRMATION"
@@ -136,41 +199,37 @@
       "AI audits are a tool, not a certification — no automated audit eliminates all vulnerabilities",
       "Badge formation does not constitute insurance against smart contract exploits",
       "Platform is in beta; features and audit scope may change",
-      "HACD and HAC values fluctuate; formation cost does not determine badge value"
+      "HACD and HAC values fluctuate; formation cost does not determine badge value",
+      "Badge payload contains audit data at time of issuance — code changes after audit are not reflected in the badge"
     ],
     "dependencies": [
       "Successful HACD Stack integration",
-      "Continued AI pipeline development",
+      "Badge payload schema implementation",
+      "ForgeGuard verification signature infrastructure",
       "HACD Labs Launchpad approval"
     ],
     "legal_sensitivities": "NEEDS_CONFIRMATION",
     "avoid_saying": [
       "Do not say badges certify a project is safe or free of all vulnerabilities",
       "Do not say badges have an assured resale value or price floor",
-      "Do not position as a replacement for professional manual security audits"
+      "Do not position as a replacement for professional manual security audits",
+      "Do not say badges can be formed by anyone — only ForgeGuard can issue them"
     ]
   },
 
   "confirmation": {
     "issuer_confirmed": false,
     "hacd_labs_reviewed": false,
+    "reviewer_feedback_applied": true,
+    "reviewer_feedback_note": "Anmol (AIML) reviewer feedback applied: model changed from public token launch to verified credential issuance. Supply changed from fixed 500 to demand-driven. Badge payload includes audited project, contract address, report hash, and ForgeGuard verification.",
     "fields_needing_confirmation": [
       "ticker",
-      "asset_type",
-      "total_supply",
-      "supply_model",
-      "hacd_lots",
-      "units_per_hacd",
-      "lots_equal",
       "stack_cost_per_hacd",
+      "cost_bearer",
       "cost_recipient",
       "removal_behavior",
-      "formation_prerequisite",
       "launch_target_date",
-      "launch_method",
       "launch_phases",
-      "min_hacd_per_participant",
-      "max_hacd_per_participant",
       "utility_at_launch",
       "future_utility",
       "do_not_promise",

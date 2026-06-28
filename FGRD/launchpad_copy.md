@@ -1,26 +1,28 @@
 # ForgeGuard on HACD
 
-> Security credentials, formed — not minted.
+> Verified audit credentials, issued — not minted.
 
 ---
 
 ## Hero
 
-### **The First PoW-Backed Security Credential**
+### **The First PoW-Backed Verified Audit Credential**
 
-Smart contract audits should be as hard to fake as the code they protect. ForgeGuard badges are formed through HACD Stack — each one anchored to a real PoW-mined container with a visible formation cost. If you can't fake the container, you can't fake the credential.
+Smart contract audits should be as hard to fake as the code they protect. ForgeGuard Audit Badges are **issued through HACD Stack** only after ForgeGuard completes a real security audit. Each badge contains the audited contract address, report hash, and ForgeGuard's verification signature — permanently anchored to a PoW-mined HACD container.
 
-**ForgeGuard badges are formed, not minted.**
+**ForgeGuard badges are verified credentials, not public tokens.**
 
 ---
 
 ## What is ForgeGuard?
 
-ForgeGuard is an AI-powered security audit platform for smart contracts and dApps. When a project completes ForgeGuard's automated audit pipeline, the result is anchored on-chain as a **ForgeGuard badge** — a verifiable security credential formed through HACD Stack.
+ForgeGuard is an AI-powered security audit platform for smart contracts and dApps. When ForgeGuard completes a real security audit, the result is **issued** as a **Verified Audit Badge** through HACD Stack — a credential that contains the audited project name, contract address, report hash, and ForgeGuard's cryptographic verification.
 
-Today, audit results live on centralized servers — PDFs, database entries, and badge images that anyone can copy or fabricate. ForgeGuard changes this by tying each audit credential to a specific HACD unit. The formation event is permanently recorded on-chain, creating a provenance trail that can be independently verified by anyone.
+This is not a public token launch. ForgeGuard controls badge issuance. Random users cannot stack ForgeGuard badges. Only projects that have completed a real ForgeGuard audit can receive a badge, and only ForgeGuard can initiate the Stack transaction.
 
-**One audit. One HACD. One badge. Permanently verifiable.**
+Today, audit results live on centralized servers — PDFs, database entries, and badge images that anyone can copy or fabricate. ForgeGuard changes this by issuing each audit credential on a specific HACD unit, with the full audit payload embedded on-chain. The formation event is permanently recorded, creating a provenance trail that can be independently verified by anyone.
+
+**One audit. One HACD. One verified badge. Permanently verifiable.**
 
 ---
 
@@ -34,34 +36,55 @@ Security credentials must be **unfakeable**, **traceable**, and **durable**. HAC
 | Credentials are stored on centralized databases | Badge formation is recorded permanently on-chain |
 | No way to verify when or how a badge was created | Each badge traces back to a specific HACD unit and formation event |
 | Badge images can be copied and displayed by anyone | The HACD container is unique and individually identifiable |
+| Anyone can claim they've been audited | Badge payload contains contract address, report hash, and ForgeGuard's verification signature |
 
 **Bitcoin proved PoW for money. HACD brings PoW to assets.**
 
-ForgeGuard badges inherit the PoW difficulty of their HACD container. The formation cost — a real HACD unit plus a visible HAC payment — creates an economic trust signal that cannot be faked, duplicated, or inflated.
+ForgeGuard badges inherit the PoW difficulty of their HACD container. The formation cost — a real HACD unit plus a visible HAC payment — creates an economic trust signal that cannot be faked, duplicated, or inflated. The embedded payload makes the credential independently verifiable.
 
 ---
 
-## How Stack Works
+## Badge Payload
 
-Forming a ForgeGuard badge is a deliberate, visible process:
+Every ForgeGuard badge contains a structured audit payload embedded in the HACD Stack. This is what makes the badge a verified credential — not just a token.
+
+| Field | Description |
+|---|---|
+| **Audited Project** | Name of the project that completed the audit |
+| **Contract Address** | On-chain address of the audited smart contract |
+| **Chain** | Blockchain where the contract is deployed |
+| **Report Hash** | SHA-256 hash of the full audit report — verifiable by anyone |
+| **Audit Date** | When the audit was completed |
+| **Audit Scope** | What was audited (e.g., full smart contract audit) |
+| **ForgeGuard Verification** | ForgeGuard's cryptographic signature proving the audit is real |
+| **HACD Name** | The PoW-mined container anchoring the credential |
+
+> The report hash lets anyone verify the audit report's integrity. The ForgeGuard verification signature proves the badge was issued by ForgeGuard — not fabricated by a third party.
+
+---
+
+## How It Works
+
+Earning a ForgeGuard Verified Audit Badge is a structured, verifiable process:
 
 ### Step-by-step
 
-1. **Complete audit** — Run your smart contract through ForgeGuard's AI audit pipeline
-2. **Receive confirmation** — ForgeGuard verifies audit completion
-3. **Prepare HACD** — Acquire one HACD unit to serve as the badge container
-4. **Prepare HAC** — Ensure you have enough HAC for the stack cost plus network fee
-5. **Form your badge** — Enter your HACD name on the ForgeGuard Launchpad page and confirm the Stack transaction
-6. **Verify** — Your ForgeGuard badge is now permanently formed on your HACD unit, verifiable by anyone on-chain
+1. **Submit for audit** — Submit your smart contract to ForgeGuard's AI audit pipeline
+2. **ForgeGuard completes audit** — ForgeGuard runs the security analysis and generates the audit report
+3. **ForgeGuard verifies and signs** — ForgeGuard computes the report hash (SHA-256) and signs the result
+4. **Assign your HACD** — The audited project provides a specific HACD name they own to anchor the badge
+5. **Prepare resources** — The audited project ensures they have HACD + HAC for the stack cost and network fee
+6. **ForgeGuard issues the badge** — ForgeGuard initiates the Stack transaction with the full audit payload
+7. **Verify on-chain** — The badge is now permanently formed on the HACD, verifiable by anyone
 
 ### Formation cost reference
 
 Each badge formation requires:
-- **1 HACD** — the PoW-mined container for your badge
+- **1 HACD** — the PoW-mined container for the badge
 - **8 HAC stack cost** — the visible formation cost *(draft — pending issuer confirmation)*
 - **Network fee** — standard Hacash transaction fee
 
-> The formation cost is the on-chain cost of creating the badge. It does not represent a price floor or resale value.
+> The formation cost is the on-chain cost of creating the credential. It does not represent a price floor or resale value. The cost is borne by the audited project as part of receiving a verified credential.
 
 ---
 
@@ -69,36 +92,39 @@ Each badge formation requires:
 
 | Parameter | Value |
 |---|---|
-| **Asset type** | SFT (Semi-Fungible Token) — security credential |
-| **Total supply** | 500 badges *(draft — pending issuer confirmation)* |
-| **HACD lots** | 500 (1 badge per 1 HACD) |
+| **Issuance model** | Verified credential issuance (not a public token launch) |
+| **Asset type** | NFT — each badge is unique per audit |
+| **Supply** | Demand-driven — one badge per completed audit, no fixed cap |
+| **HACD per badge** | 1 badge per 1 HACD |
 | **Stack cost** | 8 HAC per HACD *(draft — pending issuer confirmation)* |
-| **Total formation cost** | 4000 HAC (500 lots x 8 HAC) *(draft — pending issuer confirmation)* |
-| **Minimum HACD** | 1 HACD per participant |
+| **Who can issue** | Only ForgeGuard (after completing a real audit) |
+| **Badge payload** | Audited project, contract address, report hash, ForgeGuard verification |
+| **Minimum HACD** | 1 HACD per credential |
 | **Launch date** | *(Pending issuer confirmation)* |
-| **Formation gating** | Audit completion required before badge formation |
 
 ### Launch phases *(draft — pending confirmation)*
 
 | Phase | Description |
 |---|---|
-| **Phase 1: Retroactive Formation** | Badges formed for the 12 projects already audited off-chain |
-| **Phase 2: Public Formation** | Badge formation opens to all ForgeGuard-audited projects |
+| **Phase 1: Retroactive Issuance** | Badges issued for the 12 projects already audited off-chain (projects must provide HACD names) |
+| **Phase 2: Ongoing Credential Issuance** | Badges issued on an ongoing basis as ForgeGuard completes new audits |
 
 ---
 
 ## Utility
 
 ### At launch
-- **Verifiable on-chain proof** that your smart contract passed the ForgeGuard AI security audit *(available once formation is live)*
-- **Traceable provenance** — your badge is tied to a specific HACD unit and a specific formation event
-- **Public credential** — anyone can verify your badge's formation history on-chain
+- **Verifiable on-chain proof** that a smart contract completed the ForgeGuard AI security audit *(available once issuance is live)*
+- **Embedded audit data** — contract address, report hash, and ForgeGuard verification in every badge
+- **Traceable provenance** — each badge is tied to a specific HACD unit and a specific formation event
+- **Independent verification** — anyone can verify the badge's payload on-chain without trusting ForgeGuard's servers
+- **Public credential** — badge formation history is permanent and inspectable
 
 ### Future potential *(subject to development)*
-- Badge tiers (Basic Scan, Full Audit, Critical Review)
 - Re-audit and badge versioning capabilities
 - Integration with DeFi protocols for automated trust scoring
 - ForgeGuard verified registry for badge holders
+- API for third-party verification of ForgeGuard badges
 
 > Future features depend on continued development and should not be treated as commitments. See Risk Disclosure.
 
@@ -106,14 +132,20 @@ Each badge formation requires:
 
 ## FAQ
 
+**Can anyone stack a ForgeGuard badge?**
+No. ForgeGuard badges are verified credentials issued only after ForgeGuard completes a real security audit. Random HACD holders cannot self-form badges. Only ForgeGuard can initiate badge formation.
+
 **Do I need HACD to get a ForgeGuard badge?**
-Yes. Each badge is formed on a specific HACD unit. You need at least 1 HACD to form 1 badge.
+Yes. Each badge is anchored to a specific HACD unit. The audited project must own at least 1 HACD to receive 1 badge.
 
 **Do I need HAC?**
 Yes. HAC is required for the stack cost (badge formation cost) and the standard Hacash network fee.
 
-**Can I form a badge without completing an audit?**
-No. Badge formation is gated by completion of the ForgeGuard AI audit pipeline. You must pass the audit before you can form a badge.
+**What data is in the badge?**
+Every badge contains: audited project name, contract address, blockchain, report hash (SHA-256), audit date, audit scope, ForgeGuard verification signature, and the HACD name.
+
+**How can I verify a badge is real?**
+Check the HACD on-chain. The badge payload includes ForgeGuard's verification signature and the report hash. You can independently verify both without trusting ForgeGuard's servers.
 
 **Does a ForgeGuard badge mean my project is completely safe?**
 No. The ForgeGuard AI audit pipeline is a tool that identifies known vulnerability patterns. No automated audit — or any audit — can certify the complete absence of security issues. A ForgeGuard badge verifies that the audit was completed, not that the code is flawless.
@@ -134,6 +166,8 @@ The badge is tied to the HACD unit it was formed on. Transferring the HACD trans
 > **Please read this section carefully before participating.**
 
 - **AI audits are tools, not certifications of safety.** ForgeGuard's AI audit pipeline identifies known vulnerability patterns through automated analysis. No audit — automated or manual — can certify the complete absence of security flaws. A ForgeGuard badge verifies that an audit was completed, not that the code is free of all vulnerabilities.
+
+- **Badge reflects audit at time of issuance.** If the audited project's code changes after badge issuance, the badge still reflects the original audit. Code changes are not automatically reflected in the badge payload.
 
 - **Platform is in beta.** ForgeGuard is currently in beta. Features, audit scope, and badge properties may change as the platform develops.
 

@@ -2,17 +2,30 @@
 
 > HACD Labs Incubator — Cohort 2
 > Generated: 2026-06-24
+> Updated: 2026-06-28 (post-reviewer feedback — credential issuance model)
 > Status: Draft — contains assumptions that require issuer confirmation
+
+---
+
+## Issuance Model
+
+**Verified Credential Issuance**
+
+ForgeGuard uses HACD Stack to issue **Verified Audit Badges** — not as a public token launch, but as a **credentialed issuance model**. Badges are created only after ForgeGuard completes a real security audit. Random users cannot stack ForgeGuard badges. Only ForgeGuard (the auditor) can initiate badge formation after verifying a completed audit.
+
+The audited project assigns the audit result to a specific HACD name they own, and ForgeGuard issues the badge through HACD Stack with the full audit payload embedded.
+
+> This is **not** a public token launch. It is a verified credential issuance where ForgeGuard controls badge creation.
 
 ---
 
 ## Asset Type
 
-**NFT-like credential (SFT recommended)**
+**NFT (unique credential per audit)**
 
-Each ForgeGuard badge is a unique security credential tied to a specific audit event and a specific HACD unit. However, badges may benefit from a **Semi-Fungible Token (SFT)** structure if the builder introduces badge tiers (e.g., Basic Scan, Full Audit, Critical Review). Under SFT, badges within the same tier share properties but remain individually identifiable by their HACD container.
+Each ForgeGuard badge is a unique on-chain credential tied to a specific audit event, a specific smart contract, and a specific HACD unit. No two badges share the same audit payload — each one represents a distinct, verified audit.
 
-> *Needs issuer confirmation — builder should confirm NFT (all badges unique) vs. SFT (badges grouped by tier but individually anchored to HACD).*
+> NFT is the correct structure because every audit is unique: different project, different contract address, different report, different date. Badge tiers are not needed — the payload itself differentiates each credential.
 
 ---
 
@@ -20,25 +33,59 @@ Each ForgeGuard badge is a unique security credential tied to a specific audit e
 
 | Parameter | Value | Status |
 |---|---|---|
-| **Total supply** | 500 badges | ⚠️ *Draft assumption — Needs issuer confirmation* |
-| **HACD lots** | 500 | ⚠️ *Draft assumption — 1:1 with total supply* |
-| **Units per HACD** | 1 badge per 1 HACD | ⚠️ *Draft assumption* |
+| **Supply model** | Demand-driven (one badge per completed audit) | ✅ *Confirmed by reviewer feedback* |
+| **Total supply** | Uncapped — grows with each completed audit | ✅ *Confirmed* |
+| **Units per HACD** | 1 badge per 1 HACD | ✅ |
 
-### Supply rationale (draft)
+### Supply rationale
 
-A fixed supply of 500 badges is assumed based on:
-- The credential model benefits from scarcity — only 500 projects can hold a ForgeGuard badge at any time
-- This creates urgency for early badge formation while keeping supply manageable for a beta-stage product
-- If demand exceeds 500, the builder can propose a supply expansion through a new Stack round
-
-**Alternative: Uncapped / on-demand supply.** If the builder prefers badges to be formed whenever an audit is completed (no cap), supply becomes demand-driven. This removes scarcity but improves accessibility. The builder must decide.
+Supply is demand-driven because:
+- Each badge represents a real, completed audit — artificial scarcity would limit how many projects can receive verified credentials
+- Badge legitimacy comes from the audit payload (contract address, report hash, ForgeGuard verification), not from scarcity
+- Scarcity would force ForgeGuard to choose which projects can receive on-chain credentials, which undermines the platform's purpose
+- If demand grows, supply grows — this is appropriate for a credential, not a speculative asset
 
 ### Supply formula
 
 ```
-total_supply = total_hacd_lots × units_per_hacd_lot
-500 badges  = 500 HACD       × 1 badge per HACD
+total_supply = total_completed_audits × 1 badge per audit
 ```
+
+> There is no fixed cap. Each completed ForgeGuard audit can result in one badge formation on one HACD.
+
+---
+
+## Stack Payload
+
+Each ForgeGuard badge contains a structured audit payload embedded in the HACD Stack. This payload is the core of the verified credential — it makes the badge independently verifiable.
+
+### Payload schema
+
+```json
+{
+  "audited_project": "ProjectName",
+  "contract_address": "0x1234...abcd",
+  "chain": "Ethereum",
+  "report_hash": "sha256:a1b2c3d4e5f6...",
+  "audit_date": "2026-06-24T00:00:00Z",
+  "audit_scope": "Full smart contract audit",
+  "forgeguard_verification": "fg_sig_v1:...",
+  "hacd_name": "ABEKYS"
+}
+```
+
+| Field | Description | Required |
+|---|---|---|
+| `audited_project` | Name of the project that was audited | ✅ |
+| `contract_address` | On-chain address of the audited smart contract | ✅ |
+| `chain` | Blockchain where the audited contract is deployed | ✅ |
+| `report_hash` | SHA-256 hash of the full audit report | ✅ |
+| `audit_date` | ISO 8601 timestamp of audit completion | ✅ |
+| `audit_scope` | Description of what was audited | ✅ |
+| `forgeguard_verification` | ForgeGuard's cryptographic signature verifying the audit | ✅ |
+| `hacd_name` | The HACD unit the badge is formed on | ✅ |
+
+> The `report_hash` allows anyone to verify the audit report's integrity. The `forgeguard_verification` signature proves ForgeGuard authorized the badge. Together, these make the credential independently verifiable without trusting ForgeGuard's servers.
 
 ---
 
@@ -47,24 +94,15 @@ total_supply = total_hacd_lots × units_per_hacd_lot
 | Parameter | Value | Status |
 |---|---|---|
 | **Cost per HACD** | 8 HAC | ⚠️ *Draft assumption — Needs issuer confirmation* |
-| **Estimated total formation cost** | 4,000 HAC (500 lots × 8 HAC) | ⚠️ *Derived from assumptions* |
+| **Cost bearer** | Audited project (as part of audit service) | ⚠️ *Needs issuer confirmation* |
 | **Network fee** | Standard Hacash network fee | ⚠️ *Verify at time of launch* |
 
 ### Stack cost rationale (draft)
 
 A stack cost of 8 HAC per HACD is assumed based on:
-- The badge is a professional-grade security credential, not a meme or collectible — the cost should reflect seriousness without being prohibitive
+- The badge is a professional-grade security credential — the cost should reflect seriousness without being prohibitive
 - 8 HAC creates a meaningful formation cost that signals commitment
-- The cost is accessible enough for small development teams while expensive enough to deter frivolous formation
-
-### Formation cost reference
-
-```
-formation_cost_hac      = total_hacd_lots × stack_cost_per_hacd
-                        = 500 × 8 HAC = 4,000 HAC
-
-minimum_formation_ref   = 1 HACD + 8 HAC + network fee
-```
+- The cost is borne by the audited project as part of receiving a verified credential, not by speculators
 
 > ⚠️ Do not describe this as a price floor or resale commitment. Use: **"on-chain formation cost"** or **"visible formation input."** ForgeGuard does not have a redemption mechanism that assures badge value at formation cost.
 
@@ -80,55 +118,55 @@ minimum_formation_ref   = 1 HACD + 8 HAC + network fee
 
 ## Formation Rules
 
-### Default structure (draft)
+### Issuance structure
 
 | Rule | Value |
 |---|---|
-| 1 HACD = 1 Stack lot | ✅ |
-| Each Stack lot forms 1 ForgeGuard badge | ✅ |
-| Each Stack lot pays 8 HAC | ⚠️ *Draft assumption* |
-| All lots have the same rules | ⚠️ *Needs confirmation — may change if badge tiers are introduced* |
+| 1 HACD = 1 badge (1 audit credential) | ✅ |
+| ForgeGuard controls badge issuance | ✅ |
+| Random users **cannot** self-form badges | ✅ |
+| Badge is only created after a real, completed audit | ✅ |
+| Badge payload must include contract address + report hash | ✅ |
+| Each badge pays 8 HAC stack cost | ⚠️ *Draft assumption* |
 
 ### Formation prerequisites
 
-A project must complete the ForgeGuard AI audit pipeline before badge formation is available. Badge formation is not open to arbitrary participants — only projects that have passed the audit can form a badge.
+Badge formation requires **all** of the following:
 
-> *Needs issuer confirmation — builder should confirm whether badge formation is gated by audit completion or open to all HACD holders.*
+1. **Completed audit**: The project must have completed the ForgeGuard AI audit pipeline
+2. **ForgeGuard verification**: ForgeGuard must verify and sign the audit result
+3. **HACD assignment**: The audited project must designate a specific HACD name they own to receive the badge
+4. **ForgeGuard initiation**: Only ForgeGuard can trigger the Stack transaction — the audited project cannot self-form
 
-### Tiered formation (optional — needs confirmation)
-
-If the builder introduces badge tiers, formation rules may differ by tier:
-
-| Tier | Stack Cost (HAC) | Audit Scope | Badge Properties |
-|---|---|---|---|
-| Basic Scan | 4 HAC | Automated vulnerability scan | Standard badge |
-| Full Audit | 8 HAC | Comprehensive AI analysis | Enhanced badge |
-| Critical Review | 16 HAC | Full audit + manual review | Premium badge |
-
-> *This tiered model is a suggestion only. The builder must confirm whether tiers are desired.*
+> Badge formation is **not open** to arbitrary HACD holders. This is an issuer-controlled credential, not a public Stack launch.
 
 ---
 
 ## Participant Flow
 
 ```
-1. Complete ForgeGuard AI audit pipeline for your project
-2. Receive audit completion confirmation from ForgeGuard
-3. Acquire 1 HACD unit (if not already held)
-4. Prepare enough HAC for stack cost (8 HAC draft) + network fee
-5. Navigate to ForgeGuard Launchpad page
-6. Enter HACD name (e.g., ABEKYS)
-7. Confirm Stack transaction — badge formation begins
-8. Verify formed ForgeGuard badge on Launchpad / explorer
-9. Display badge as verifiable proof of completed audit
+1. Project submits smart contract to ForgeGuard AI audit pipeline
+2. ForgeGuard completes the security audit
+3. ForgeGuard generates audit report and computes report hash (SHA-256)
+4. ForgeGuard signs the audit result (forgeguard_verification)
+5. Audited project provides their HACD name to ForgeGuard
+6. Audited project prepares HACD + HAC for stack cost + network fee
+7. ForgeGuard constructs the badge payload (project, contract, hash, signature)
+8. ForgeGuard initiates the Stack transaction — badge formation begins
+9. Badge is formed on the designated HACD with full audit payload
+10. Anyone can verify the badge by checking the HACD and payload on-chain
 ```
 
 ### Visual flow
 
 ```
-[Audit Complete] → [Acquire HACD] → [Prepare HAC] → [Enter HACD Name]
+[Project Submits Code] → [ForgeGuard Audits] → [Report Generated]
         ↓
-[Confirm Stack TX] → [Badge Formed on HACD] → [Verify on Explorer]
+[ForgeGuard Signs Result] → [Project Assigns HACD Name]
+        ↓
+[ForgeGuard Issues Badge via Stack TX] → [Badge Formed on HACD with Payload]
+        ↓
+[Anyone Can Verify: contract address + report hash + ForgeGuard signature]
 ```
 
 ---
@@ -145,7 +183,7 @@ If the builder introduces badge tiers, formation rules may differ by tier:
 | **Disable on removal** | Unstacking deactivates the badge. It no longer displays as "verified" but the formation record persists. | Moderate — allows HACD reuse while preserving audit history. |
 | **Transfer on removal** | Unstacking detaches the badge, which can be re-stacked on a different HACD. | Weakest — allows credential to float, which undermines the 1:1 provenance model. |
 
-**Recommendation:** **Burn on removal.** For a security credential, the badge should be permanently tied to its HACD container. If unstacked, the credential is destroyed. This preserves the integrity of the 1:1 provenance model and prevents badge laundering (re-stacking a badge earned by one project onto HACD owned by another project).
+**Recommendation:** **Burn on removal.** For a verified audit credential, the badge should be permanently tied to its HACD container. If unstacked, the credential is destroyed. This preserves the integrity of the 1:1 provenance model and prevents badge laundering (re-stacking a badge earned by one project onto HACD owned by another project).
 
 ---
 

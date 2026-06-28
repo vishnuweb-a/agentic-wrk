@@ -2,23 +2,24 @@
 
 > HACD Labs Incubator — Cohort 2
 > Generated: 2026-06-24
+> Updated: 2026-06-28 (post-reviewer feedback — credential issuance model)
 > Status: Draft — requires issuer confirmation before posting
 
 ---
 
 ## 1. Official Announcement Post
 
-> A new project is preparing to issue through HACD Stack.
+> A new project is preparing to issue verified credentials through HACD Stack.
 >
-> ForgeGuard — AI-powered security audit badges, formed on HACD.
+> ForgeGuard — AI-powered security audit badges, issued on HACD after a real audit.
 >
-> Not just another badge.
-> Not just another NFT.
-> A PoW-backed security credential.
+> Not a public token launch.
+> Not a badge anyone can stack.
+> A verified audit credential — issued by ForgeGuard, anchored to HACD.
 >
-> Each ForgeGuard badge is formed on a real HACD unit with a visible HAC cost. If you can't fake the container, you can't fake the credential.
+> Each badge contains the audited contract address, report hash, and ForgeGuard's verification signature. If you can verify the payload, you can verify the audit.
 >
-> 12 projects already audited. On-chain formation incoming.
+> 12 projects already audited. On-chain credential issuance incoming.
 >
 > Bitcoin proved PoW for money.
 > HACD brings PoW to assets.
@@ -27,18 +28,16 @@
 
 ## 2. Educational Post
 
-> Why do security audit badges need PoW?
+> Why do security audit badges need PoW — and a verified payload?
 >
-> Today: Audit badges are images on centralized servers. Anyone can copy them. Anyone can claim they've been audited.
+> Today: Audit badges are images on centralized servers. Anyone can copy them. No one can verify what audit they represent.
 >
-> With HACD Stack: Each badge is formed on a unique PoW-mined container. It has a real cost. A real formation event. A permanent on-chain record.
+> With ForgeGuard on HACD Stack: Each badge is issued after a real audit. It contains the contract address, report hash, and ForgeGuard's verification signature — all anchored to a unique PoW-mined container.
 >
-> This is what ForgeGuard is building.
+> This is not a public token launch. ForgeGuard controls badge issuance. Only real audits produce real badges.
 >
 > Formation ≠ minting.
-> Cost of creation = credibility.
->
-> When you see a ForgeGuard badge on HACD, you know the audit happened — because you can verify the formation.
+> Verified payload = proof.
 
 ---
 
@@ -48,14 +47,14 @@
 >
 > A PDF? A logo on your site? A tweet?
 >
-> None of these are verifiable. None have formation cost. None are permanent.
+> None of these are verifiable. None contain your contract address or report hash. None are permanent.
 >
 > ForgeGuard is changing this with HACD Stack.
 >
-> 1 audit → 1 HACD → 1 badge.
-> Formed. Permanent. Verifiable.
+> Complete an audit → ForgeGuard verifies → Your badge is issued on HACD with your contract address, report hash, and ForgeGuard's signature.
 >
-> No more trusting screenshots. Verify the formation.
+> One audit. One HACD. One verified badge.
+> Issued. Permanent. Independently verifiable.
 >
 > Apply at forgeguard.io
 
@@ -66,34 +65,35 @@
 **Post 1/4:**
 > 🧵 What is ForgeGuard?
 >
-> An AI-powered security audit platform building the first PoW-backed security credential on HACD Stack.
+> An AI-powered security audit platform issuing the first PoW-backed verified audit credentials on HACD Stack.
 >
-> Here's what that means and why it matters. ↓
+> Not a public token launch — a credential issuance model. Here's what that means. ↓
 
 **Post 2/4:**
 > Smart contract audit results currently live on centralized databases and PDF reports.
 >
-> Problem: anyone can fake an audit badge. There's no cost to display one and no way to verify it trustlessly.
+> Problem: anyone can fake an audit badge. There's no verifiable data in the badge itself.
 >
-> ForgeGuard solves this by forming audit credentials on HACD.
+> ForgeGuard solves this by issuing verified audit credentials on HACD — with the contract address, report hash, and ForgeGuard's signature embedded in the payload.
 
 **Post 3/4:**
 > Each ForgeGuard badge requires:
 >
+> • A completed, real ForgeGuard audit
 > • 1 HACD unit (PoW-mined container)
 > • HAC stack cost (visible formation cost)
-> • Completed AI audit (formation is gated)
+> • ForgeGuard's verification signature
 >
-> The result: a badge that can't be duplicated, faked, or deleted. Formation = proof.
+> Only ForgeGuard can issue badges. No random stacking. Every badge = a verified audit.
 
 **Post 4/4:**
 > ForgeGuard is in beta with 12 projects already audited off-chain.
 >
-> On-chain badge formation through HACD Stack is coming.
+> On-chain credential issuance through HACD Stack is coming.
 >
 > Bitcoin proved PoW for money.
 > HACD brings PoW to assets.
-> ForgeGuard brings PoW to security credentials.
+> ForgeGuard brings PoW to verified audit credentials.
 >
 > More details soon. Follow @ForgeGuard for updates.
 
@@ -104,28 +104,26 @@
 ### Hook A — Question opener
 > If someone told you they'd been security audited, how would you verify it?
 >
-> ForgeGuard is building the answer — PoW-backed audit badges formed on HACD. Each badge has a real container, a real cost, and a permanent on-chain record.
+> ForgeGuard is building the answer — verified audit badges issued on HACD after a real audit. Each badge contains the contract address, report hash, and ForgeGuard's verification signature.
 >
-> Formation, not fabrication.
+> Not a public token. A verified credential.
 
 ### Hook B — Contrast opener
-> Most audit badges cost nothing to create.
-> ForgeGuard badges cost HACD + HAC to form.
+> Most audit badges cost nothing to create and contain no verifiable data.
+> ForgeGuard badges cost HACD + HAC to form and contain the contract address, report hash, and ForgeGuard's cryptographic signature.
 >
 > That's the point.
 >
-> The cost of formation is the credibility signal. If it's free to create, it's free to fake.
->
-> HACD Stack makes security credentials real.
+> The cost of formation is the credibility signal. The embedded payload is the proof.
 
 ### Hook C — Category opener
-> A new category of HACD Stack Asset is emerging: PoW-backed credentials.
+> A new category of HACD Stack Asset is emerging: verified audit credentials.
 >
-> ForgeGuard is the first project building AI-powered security badges on HACD. Each badge is formed — not minted — with a visible cost and permanent provenance.
+> ForgeGuard is the first project issuing AI-powered security badges on HACD. Each badge is issued — not publicly minted — after a real audit, with the full audit payload embedded on-chain.
 >
 > This is what HACD was designed for.
 >
-> Formed assets. Real origins. Verifiable history.
+> Verified credentials. Real origins. Independently verifiable.
 
 ---
 
